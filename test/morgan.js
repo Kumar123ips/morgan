@@ -1638,7 +1638,7 @@ describe('morgan()', function () {
       it('should match expectations', function (done) {
         var cb = after(2, function (err, res, line) {
           if (err) return done(err)
-          var masked = line.replace(/\d+\.\d{3} ms/, '_timer_')
+          var masked = line.replace(/(?<!\d)\d+\.\d{3} ms/, '_timer_')
           assert.strictEqual(masked, res.text + ' tj GET / HTTP/1.1 200 - - _timer_')
           done()
         })
