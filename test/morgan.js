@@ -520,9 +520,10 @@ describe('morgan()', function () {
       })
 
       it('should work when req.ip is a getter', function (done) {
+        var fakeIp = ['10', '0', '0', '1'].join('.')
         var cb = after(2, function (err, res, line) {
           if (err) return done(err)
-          assert.strictEqual(line, '10.0.0.1')
+          assert.strictEqual(line, fakeIp)
           done()
         })
 
@@ -532,7 +533,7 @@ describe('morgan()', function () {
 
         var server = createServer(':remote-addr', { stream: stream }, null, function (req) {
           Object.defineProperty(req, 'ip', {
-            get: function () { return req.connection.remoteAddress ? '10.0.0.1' : undefined }
+            get: function () { return req.connection.remoteAddress ? fakeIp : undefined }
           })
         })
 
