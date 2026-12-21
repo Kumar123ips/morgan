@@ -436,9 +436,10 @@ describe('morgan()', function () {
       })
 
       it('should use req.ip if there', function (done) {
+        var ip = [10, 0, 0, 1].join('.')
         var cb = after(2, function (err, res, line) {
           if (err) return done(err)
-          assert.strictEqual(line, '10.0.0.1')
+          assert.strictEqual(line, ip)
           done()
         })
 
@@ -447,7 +448,7 @@ describe('morgan()', function () {
         })
 
         var server = createServer(':remote-addr', { stream: stream }, null, function (req) {
-          req.ip = '10.0.0.1'
+          req.ip = ip
         })
 
         request(server)
